@@ -1,0 +1,33 @@
+# Secrets — never commit
+.env
+.env.*
+*.key
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.idea/
+.vscode/
+*.swp
+
+# Logs / local runs
+*.log
+logs/
+reports/
+*.db
+*.sqlite
+
+# Anything an attendee builds into the workspace during the demo
+/workspace/

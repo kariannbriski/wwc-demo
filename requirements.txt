@@ -1,0 +1,6 @@
+openai>=1.30
+requests
+beautifulsoup4
+feedparser
+jupyter
+ipykernel
