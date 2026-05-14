@@ -2,10 +2,12 @@
 # Boots into a shell with Claude Code installed, the calling-nemotron-nim
 # skill pre-staged, and an empty /workspace for attendees to build into.
 
-FROM nvcr.io/nvidia/pytorch:24.10-py3
+FROM python:3.11-slim
 
-# Node.js (required by Claude Code CLI)
-RUN curl -fsSL https://deb.nodesource.com/setup_20.x | bash - && \
+# curl (needed for NodeSource setup) + Node.js (required by Claude Code CLI)
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends curl ca-certificates && \
+    curl -fsSL https://deb.nodesource.com/setup_20.x | bash - && \
     apt-get install -y --no-install-recommends nodejs && \
     rm -rf /var/lib/apt/lists/*
 
