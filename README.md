@@ -11,6 +11,8 @@ You just launched the environment from Kari Briski's Women Who Code talk.
 
 ## Try the demo
 
+You're in Jupyter Lab. Open a terminal: **File → New → Terminal** (or the "+" launcher → Terminal). Then:
+
 1. Get an API key at https://build.nvidia.com and export it:
    ```bash
    export NVIDIA_API_KEY=nvapi-...

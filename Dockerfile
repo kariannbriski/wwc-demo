@@ -26,19 +26,15 @@ WORKDIR /workspace
 
 ENV PYTHONUNBUFFERED=1
 
-# Jupyter port for notebook-curious attendees
+# Jupyter Lab is the front door — attendees access the container via
+# Brev's tunnel and open a terminal pane in Lab to run `claude`.
 EXPOSE 8888
 
-# Default: drop into a shell with a clear welcome message
-CMD ["bash", "-c", "\
-echo '────────────────────────────────────────────────────────'; \
-echo ' WWC Demo Launchable — Coding Has Changed'; \
-echo '────────────────────────────────────────────────────────'; \
-echo ''; \
-echo ' 1. Set your API key:  export NVIDIA_API_KEY=nvapi-...'; \
-echo ' 2. Start the agent:   claude'; \
-echo ' 3. Try the prompt in /workspace/README.md'; \
-echo ''; \
-echo ' Notebook mode: jupyter lab --ip=0.0.0.0 --allow-root --no-browser'; \
-echo '────────────────────────────────────────────────────────'; \
-exec bash"]
+CMD ["jupyter", "lab", \
+     "--ip=0.0.0.0", \
+     "--port=8888", \
+     "--allow-root", \
+     "--no-browser", \
+     "--ServerApp.token=", \
+     "--ServerApp.password=", \
+     "--ServerApp.root_dir=/workspace"]
