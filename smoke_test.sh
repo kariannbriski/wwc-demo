@@ -98,12 +98,17 @@ else
     note "NYT_API_KEY not set (optional — RSS still works)"
 fi
 
-section "Local tooling"
-check "docker installed"          "command -v docker"
+section "Local tooling (for live demo on your laptop)"
 check "node installed"            "command -v node"
 check "claude CLI installed"      "command -v claude"
 check "python3 installed"         "command -v python3"
 check "curl installed"            "command -v curl"
+
+section "Skills staged on your laptop (for live demo)"
+check "skill #1 at ~/.claude/skills/" \
+    "test -d \"$HOME/.claude/skills/calling-nemotron-nim\""
+check "skill #2 at ~/.claude/skills/" \
+    "test -d \"$HOME/.claude/skills/fetching-news-subscriptions\""
 
 section "Summary"
 echo "  Passed: $passes"

@@ -1,6 +1,10 @@
-# Coding Has Changed — Live Demo Environment
+# Coding Has Changed — Live Demo
 
-You just launched the environment from Kari Briski's Women Who Code talk.
+From Kari Briski's Women Who Code talk on agentic coding with NVIDIA Nemotron NIM.
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/kariannbriski/wwc-demo?quickstart=1)
+
+Click the badge above — Codespaces gives you a browser-based dev env in ~60 seconds with everything preinstalled. Free tier covers it.
 
 ## What's pre-installed
 - **Claude Code** — agentic coding CLI
@@ -11,7 +15,7 @@ You just launched the environment from Kari Briski's Women Who Code talk.
 
 ## Try the demo
 
-You're in Jupyter Lab. Open a terminal: **File → New → Terminal** (or the "+" launcher → Terminal). Then:
+Once the Codespace is ready, open a terminal (**Terminal → New Terminal** in the menu bar), then:
 
 1. Get an API key at https://build.nvidia.com and export it:
    ```bash
@@ -25,6 +29,19 @@ You're in Jupyter Lab. Open a terminal: **File → New → Terminal** (or the "+
    > Build me a morning briefing tool. Pull top stories from major news outlets, summarize each in 2 sentences using the Nemotron Nano model on NVIDIA NIM, and print them grouped by source.
 
 The agent will read **both skills**, pick the right RSS feeds, the right NIM endpoint, the right model, write the script, and run it.
+
+## Run locally instead (optional)
+
+If you'd rather skip Codespaces:
+```bash
+git clone https://github.com/kariannbriski/wwc-demo
+cd wwc-demo
+pip install -r requirements.txt
+npm install -g @anthropic-ai/claude-code
+mkdir -p ~/.claude/skills && cp -r skills/* ~/.claude/skills/
+export NVIDIA_API_KEY=nvapi-...
+claude
+```
 
 ## Write your own skill
 

@@ -116,15 +116,19 @@ The agent should load **both** skills, pick the right RSS feeds, the right NIM e
 
 ---
 
-## Slide 7 / DEMO 3 — Brev Launchable (23:00 – 27:00)
+## Slide 7 / DEMO 3 — GitHub Codespaces (23:00 – 27:00)
 
-Switch to browser → **build.nvidia.com → Launchables**.
+Switch to browser → **github.com/kariannbriski/wwc-demo**.
 
-*"Everything I just did — Claude Code, the skill, the deps, the empty workspace — is in one container. I packaged it as a Brev Launchable. One click, you're in a GPU dev box, ready to go. Including the skill I just wrote."*
+Point at the **"Open in GitHub Codespaces"** badge at the top of the README.
 
-Drop the Launchable URL on slide + as QR code.
+*"Everything I just did — Claude Code, the two skills, the deps — is in this one repo. I added a devcontainer config so GitHub Codespaces builds the whole environment for you. One click, ~60 seconds, you're in a browser-based dev box with my skills already installed. Free tier covers it."*
 
-**Landing line**: *"The 'set up your environment' friction is gone. You can replicate this **right now** — on your phone if you want to."*
+Click the badge live. Codespace spins up in front of the audience. Open a terminal in VS Code, run `export NVIDIA_API_KEY=...`, run `claude`, paste the same morning-briefing prompt. **It works identically.**
+
+Drop the repo URL on slide + as QR code.
+
+**Landing line**: *"The 'set up your environment' friction is gone. You can replicate this **right now** — on your phone if you want to. And nothing here requires a GPU — Nemotron runs on NVIDIA's servers, you just call it."*
 
 ---
 
