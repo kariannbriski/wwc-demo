@@ -1,23 +1,62 @@
-# Brev Launchable entrypoint — wraps the Dockerfile in this repo.
-# Brev clones the repo, runs `docker compose up`, and exposes the result.
+# Brev Launchable entrypoint — self-contained, no build context needed.
+# Brev fetches only this YAML file (not the rest of the repo), so we use a
+# public base image + a startup script that clones the repo and sets up
+# Claude Code, deps, and skills at container start.
+#
+# Cold start: ~45-60s on first run (apt + npm + pip + clone). Subsequent
+# restarts reuse the named volume and skip the clone.
 
 services:
   wwc-demo:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    image: wwc-demo:latest
+    image: python:3.11-slim
     container_name: wwc-demo
-    stdin_open: true   # keep STDIN open for interactive `claude` sessions
-    tty: true          # allocate a TTY (so `claude` renders properly)
+    stdin_open: true
+    tty: true
     ports:
-      - "8888:8888"    # Jupyter (optional — for attendees who want notebooks)
+      - "8888:8888"
     environment:
       - PYTHONUNBUFFERED=1
-      # NVIDIA_API_KEY is supplied at runtime by the attendee — never baked in.
+      - DEBIAN_FRONTEND=noninteractive
     working_dir: /workspace
     volumes:
       - workspace:/workspace
+    command:
+      - bash
+      - -c
+      - |
+        set -e
+        echo "==> Installing system deps"
+        apt-get update -qq
+        apt-get install -y --no-install-recommends curl git ca-certificates
+        curl -fsSL https://deb.nodesource.com/setup_20.x | bash -
+        apt-get install -y --no-install-recommends nodejs
+        rm -rf /var/lib/apt/lists/*
+
+        echo "==> Installing Claude Code CLI"
+        npm install -g @anthropic-ai/claude-code
+
+        echo "==> Fetching demo files"
+        if [ ! -f /workspace/README.md ]; then
+          git clone --depth 1 https://github.com/kariannbriski/wwc-demo /tmp/repo
+          cp -r /tmp/repo/. /workspace/
+        fi
+
+        echo "==> Staging skills"
+        mkdir -p /root/.claude/skills
+        cp -r /workspace/skills/* /root/.claude/skills/ 2>/dev/null || true
+
+        echo "==> Installing Python deps"
+        pip install --no-cache-dir -r /workspace/requirements.txt
+
+        echo "==> Starting Jupyter Lab on :8888"
+        exec jupyter lab \
+          --ip=0.0.0.0 \
+          --port=8888 \
+          --allow-root \
+          --no-browser \
+          --ServerApp.token= \
+          --ServerApp.password= \
+          --ServerApp.root_dir=/workspace
 
 volumes:
   workspace:
