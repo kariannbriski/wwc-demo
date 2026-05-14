@@ -1,0 +1,23 @@
+# Brev Launchable entrypoint — wraps the Dockerfile in this repo.
+# Brev clones the repo, runs `docker compose up`, and exposes the result.
+
+services:
+  wwc-demo:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: wwc-demo:latest
+    container_name: wwc-demo
+    stdin_open: true   # keep STDIN open for interactive `claude` sessions
+    tty: true          # allocate a TTY (so `claude` renders properly)
+    ports:
+      - "8888:8888"    # Jupyter (optional — for attendees who want notebooks)
+    environment:
+      - PYTHONUNBUFFERED=1
+      # NVIDIA_API_KEY is supplied at runtime by the attendee — never baked in.
+    working_dir: /workspace
+    volumes:
+      - workspace:/workspace
+
+volumes:
+  workspace:
